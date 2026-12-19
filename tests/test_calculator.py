@@ -1,0 +1,15 @@
+import pytest
+
+from cart.calculator import order_total
+
+
+def test_order_total_adds_price_times_quantity():
+    items =[{"price": 10.0, "quantity":2}, {"price": 5.5, "quantity":1}]
+    assert order_total(items) ==25.5
+
+def test_order_total_of_empty_cart_is_zero():
+    assert order_total([]) ==0.0
+
+def test_order_total_rejects_zero_quantity():
+    with pytest.raises(ValueError):
+        order_total([{"price": 10.0, "quantity": 0}])

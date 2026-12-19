@@ -1,0 +1,13 @@
+"""Calculations for a shopping cart."""
+CURRENCY ="USD"
+def order_total(items: list[dict]) -> float:
+    """Return the total price of a cart.
+    
+    Each item is a dict with "price" (per unit) and "quantity".
+    """
+    total = 0.0
+    for item in items:
+        if item["quantity"] <=0:
+            raise ValueError("quantity must be greater than 0")
+        total +=item["price"] * item["quantity"]
+    return round(total,2)
