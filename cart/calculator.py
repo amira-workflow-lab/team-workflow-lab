@@ -14,4 +14,7 @@ def order_total(items: list[dict]) -> float:
 
 def apply_discount(total: float, percent: float) -> float:
     """Return the total after taking off a percentage discount."""
+
+    if percent < 0 or percent > 100:
+        raise ValueError("percent must be between 0 and 100")
     return round(total * (1 - percent / 100),2)
