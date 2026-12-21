@@ -1,7 +1,10 @@
 import pytest
 
-from cart.calculator import order_total
+from cart.calculator import apply_discount, order_total
 
+
+def test_apply_discount_takes_off_percentage():
+    assert apply_discount(200.0,10) == 180.0
 
 def test_order_total_adds_price_times_quantity():
     items =[{"price": 10.0, "quantity":2}, {"price": 5.5, "quantity":1}]
