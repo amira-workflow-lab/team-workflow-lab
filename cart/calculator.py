@@ -24,6 +24,6 @@ def apply_discount(total: float, percent: float) -> float:
 
 def shipping_cost(total: float) ->float:
     """Shipping is free from FREE_SHIPPING_FROM upwards, otherwise as flat fee."""
-    if total > FREE_SHIPPING_FROM:
+    if total >= FREE_SHIPPING_FROM:
         return 0.0
     return SHIPPING_FEE
