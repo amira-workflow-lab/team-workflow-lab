@@ -1,5 +1,8 @@
 """Calculations for a shopping cart."""
 CURRENCY ="USD"
+FREE_SHIPPING_FROM = 50.0
+SHIPPING_FEE = 4.99
+
 def order_total(items: list[dict]) -> float:
     """Return the total price of a cart.
     
@@ -18,3 +21,9 @@ def apply_discount(total: float, percent: float) -> float:
     if percent < 0 or percent > 100:
         raise ValueError("percent must be between 0 and 100")
     return round(total * (1 - percent / 100),2)
+
+def shipping_cost(total: float) ->float:
+    """Shipping is free from FREE_SHIPPING_FROM upwards, otherwise as flat fee."""
+    if total >= FREE_SHIPPING_FROM:
+        return 0.0
+    return SHIPPING_FEE
