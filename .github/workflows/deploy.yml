@@ -46,7 +46,7 @@ jobs:
             - name: Smoke test the page
               run: grep -q "Cart calculator" site/index.html
             - name: Write a summary
-              run: echo "DEV build OK - download the site-preview artifact to look at it."
+              run: echo "DEV build OK - download the site-preview artifact to look at it." >> "$GITHUB_STEP_SUMMARY"
 
         
     deploy-prod:
