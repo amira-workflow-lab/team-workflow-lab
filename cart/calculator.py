@@ -1,5 +1,5 @@
 """Calculations for a shopping cart."""
-CURRENCY ="USD"
+CURRENCY ="EUR"
 FREE_SHIPPING_FROM = 50.0
 SHIPPING_FEE = 4.99
 
